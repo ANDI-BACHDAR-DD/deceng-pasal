@@ -7,7 +7,7 @@ Reads an Indonesian contract clause by clause and shows, in plain words, which c
 ## What works today
 
 - **Your own contract** as a PDF, as photos, as a scan or as pasted text. Text recognition (tesseract.js, Indonesian) runs in the browser and copes with shadows and tilted pages.
-- **Quick check on the device**: about forty fixed rules for employment, rent, service and loan contracts. Each looks for one harmful pattern, cites the law, and is tested with a harmful sentence and a harmless one in similar words.
+- **Quick check on the device**: forty-five fixed rules for employment, rent, service and loan contracts. Each looks for one harmful pattern, cites the law, and is tested with a harmful sentence and a harmless one in similar words.
 - **Thorough check with Gemini**, only on request. It judges every clause from the side of the reader.
 - **Negotiation messages**: for each risky clause a polite message and a fair replacement wording, to copy one by one or as one message.
 - **Three sample contracts** with complete notes: a fixed-term employment contract, a yearly lease and a freelance web project. Every note quotes the words it is about and links to the law behind it. The parties are fictitious.

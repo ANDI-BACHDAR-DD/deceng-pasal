@@ -42,7 +42,7 @@ export function Gauge({ points, still = false, className }: { /** Null when noth
           const to = place(tick, border ? 62 : 69);
           return <line key={tick} x1={from.x} y1={from.y} x2={to.x} y2={to.y} stroke={border ? "var(--ink)" : "var(--line-strong)"} strokeWidth={border ? 2 : 1.25} strokeLinecap="round" />;
         })}
-        <motion.g style={{ rotate: turn, transformBox: "view-box", transformOrigin: "100px 100px" }}><path d="M100 40l3.4 14h-6.8Z" fill="var(--ink)" /></motion.g>
+        {points === null ? null : <motion.g style={{ rotate: turn, transformBox: "view-box", transformOrigin: "100px 100px" }}><path d="M100 40l3.4 14h-6.8Z" fill="var(--ink)" /></motion.g>}
         <text x="100" y="103" textAnchor="middle" fill="var(--ink)" style={{ font: "600 40px var(--font-jetbrains)", letterSpacing: "-0.06em" }}><motion.tspan>{shown}</motion.tspan></text>
         <text x="100" y="120" textAnchor="middle" fill="var(--faint)" style={{ font: "500 11px var(--font-jetbrains)" }}>dari 100</text>
       </svg>

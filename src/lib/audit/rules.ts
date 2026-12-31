@@ -386,11 +386,41 @@ export const RULES: readonly Rule[] = [
     ask: { message: "Saya mengusulkan barang jaminan tidak langsung berpindah milik. Jika saya gagal bayar, barang dijual dengan cara yang sah dan kelebihannya dikembalikan.", revision: "Jika {lemah} tidak melunasi setelah 3 (tiga) teguran tertulis, barang jaminan dijual sesuai peraturan perundang-undangan. Kelebihan hasil penjualan atas sisa utang dikembalikan kepada {lemah}." },
   },
   {
+    id: "repossession-at-will",
+    kinds: ["LOAN"],
+    risk: "HIGH_RISK",
+    hit: (s, { strong }) => strong.test(s) && all(s, /mengambil|menarik|menyita|menjual/iu, /kendaraan|motor|mobil|jaminan|agunan|barang/iu, /di mana ?pun|ditentukan sendiri|ditetapkan sendiri|secara paksa|sepihak|kapan saja|sewaktu-waktu|tanpa (?:\p{L}+ ){0,2}(?:pemberitahuan|persetujuan|putusan|izin)/iu) && !/tidak (?:dapat|boleh|berhak|akan)|dilarang/iu.test(s),
+    headline: "Barang jaminan bisa diambil dan dijual sepihak",
+    plain: "Pemberi pinjaman menentukan sendiri kapan mengambil dan berapa harga jualnya, sehingga Anda bisa kehilangan barang yang nilainya melebihi sisa utang. Minta teguran tertulis, penjualan dengan cara yang sah, dan pengembalian kelebihannya.",
+    basis: ["bw-1338-3", "bw-1266"],
+    ask: { message: "Saya mengusulkan ada teguran tertulis lebih dahulu, dan penjualan jaminan dilakukan dengan cara yang sah serta harga yang wajar. Kelebihan hasil penjualan dikembalikan kepada saya.", revision: "Jika {lemah} tidak melunasi setelah 3 (tiga) teguran tertulis, barang jaminan dijual sesuai peraturan perundang-undangan. Kelebihan hasil penjualan atas sisa utang dikembalikan kepada {lemah}." },
+  },
+  {
+    id: "debt-shaming",
+    kinds: ["LOAN"],
+    risk: "HIGH_RISK",
+    hit: (s) => /mengumumkan|menyebarkan|mempublikasikan|media sosial|(?:menghubungi|memberitahu(?:kan)?)\s+(?:\p{L}+,?\s+){0,4}(?:keluarga|tetangga|atasan|teman|kerabat|rekan kerja)/iu.test(s) && !/tidak (?:akan |boleh |dapat |berhak )?(?:mengumumkan|menyebarkan|menghubungi|mempublikasikan|memberitahu)|dilarang/iu.test(s),
+    headline: "Utang Anda bisa disebarkan ke orang lain",
+    plain: "Penagihan seharusnya hanya kepada Anda. Menghubungi keluarga atau atasan dan mengumumkan utang mempermalukan Anda dan membuka data pribadi. Minta dihapus.",
+    basis: ["bw-1338-3"],
+    ask: { message: "Saya mengusulkan penagihan hanya ditujukan kepada saya, dan data pribadi serta keadaan utang saya tidak dibagikan kepada siapa pun.", revision: "Penagihan hanya ditujukan kepada {lemah}. {kuat} menjaga kerahasiaan data pribadi dan keadaan utang {lemah}." },
+  },
+  {
+    id: "early-payoff-punished",
+    kinds: ["LOAN"],
+    risk: "CAUTION",
+    hit: (s) => all(s, /sebelum (?:waktunya|jatuh tempo|jangka waktu)|lebih (?:awal|cepat)|dipercepat/iu, /melunasi|pelunasan|dilunasi/iu, /tetap (?:\p{L}+ )?(?:membayar|dikenai|dikenakan|dihitung)|denda|penalti|seluruh (?:bunga|jasa)/iu) && !/tidak (?:dikenai|dikenakan|ada)|tanpa (?:denda|penalti)/iu.test(s),
+    headline: "Melunasi lebih cepat tidak meringankan Anda",
+    plain: "Bunga adalah harga untuk waktu meminjam. Kalau Anda melunasi lebih awal, seharusnya bunga hanya dihitung sampai hari pelunasan.",
+    basis: ["bw-1338-3"],
+    ask: { message: "Jika saya melunasi lebih awal, saya mengusulkan bunga hanya dihitung sampai tanggal pelunasan.", revision: "{lemah} dapat melunasi pinjaman sebelum jatuh tempo. Bunga hanya dihitung sampai tanggal pelunasan, tanpa denda atau biaya tambahan." },
+  },
+  {
     id: "high-interest",
     kinds: ["LOAN"],
     risk: "CAUTION",
     hit: (s) => {
-      if (!/bunga|jasa pinjaman/iu.test(s) || /tanpa bunga|tidak (?:dikenakan|dikenai|ada) bunga/iu.test(s)) return false;
+      if (!/bunga|jasa (?:pinjaman|sebesar)/iu.test(s) || /tanpa bunga|tidak (?:dikenakan|dikenai|ada) bunga/iu.test(s)) return false;
       const rate = percent(s);
       if (rate === null) return false;
       const perYear = /(?:per|se|setiap)\s?hari|harian/iu.test(s) ? rate * 365 : /(?:per|se|setiap)\s?minggu|mingguan/iu.test(s) ? rate * 52 : /(?:per|se|setiap)\s?bulan|bulanan/iu.test(s) ? rate * 12 : rate;
