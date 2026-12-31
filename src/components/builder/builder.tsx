@@ -1,16 +1,21 @@
 "use client";
 
 import { CircleCheck, Download, FileSearch, LoaderCircle, TriangleAlert } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useDeferredValue, useMemo, useRef, useState } from "react";
+import { SaveButton } from "@/components/archive/save-button";
 import { Button } from "@/components/ui/button";
 import { control, Labelled, MoneyInput, NumberInput, Switcher } from "@/components/ui/field";
 import { gapsIn, toText } from "@/lib/agreement/model";
 import { draw, sectionsOf, templateOf, TEMPLATES, visible, type Field } from "@/lib/agreement/templates";
 import { contextOf } from "@/lib/audit/context";
 import { auditOffline } from "@/lib/audit/offline";
+import { saveDraft } from "@/lib/cloud/client";
+import { draftOf } from "@/lib/cloud/records";
 import { segment } from "@/lib/contract/segment";
 import type { Kind } from "@/lib/contract/types";
+import { save } from "@/lib/save";
 import { cn } from "@/lib/utils";
 import { useBuilder, valuesOf } from "@/stores/builder";
 import { useReader } from "@/stores/reader";
@@ -57,12 +62,7 @@ export function Builder() {
     try {
       const { agreementPdf, fileNameOf } = await import("@/lib/agreement/pdf");
       const fresh = draw(template, valuesOf(useBuilder.getState()));
-      const url = URL.createObjectURL((await agreementPdf(fresh)).output("blob"));
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = fileNameOf(fresh);
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      save((await agreementPdf(fresh)).output("blob"), fileNameOf(fresh));
     } catch {
       setTrouble(true);
     } finally {
@@ -114,11 +114,13 @@ export function Builder() {
               <Button variant="primary" className="flex-1" disabled={saving} onClick={() => void download()}>{saving ? <LoaderCircle className="animate-spin" /> : <Download />}Unduh PDF</Button>
               <Button className="flex-1" onClick={inspect}><FileSearch />Periksa pasal</Button>
             </div>
+            <div className="empty:hidden sm:col-span-2"><SaveButton key={JSON.stringify(values)} what="Isiannya disimpan di akun Anda, tanpa NIK atau NIB." onSave={(person) => saveDraft(draftOf(template.id, values), person)} /></div>
             {trouble ? <p role="alert" className="text-note font-medium text-high-ink sm:col-span-2">PDF gagal dibuat. Periksa koneksi internet, lalu coba lagi.</p> : null}
           </div>
           <Sheet agreement={agreement} />
           <div className="mt-5 space-y-2 text-note text-pretty text-muted">
             <p>Meterai Rp10.000 adalah pajak atas dokumen perjanjian (UU 10/2020) dan bukan syarat sah. Untuk kertas pakai meterai tempel, dan untuk PDF beli e-Meterai di distributor resmi lalu bubuhkan di kotak yang tersedia sebelum ditandatangani.</p>
+            <p>Setelah semua pihak tanda tangan, <Link href="/verify" className="font-semibold text-ink underline decoration-line-strong underline-offset-4">catat sidik jari PDF-nya</Link>, supaya perubahan belakangan ketahuan.</p>
             <p>Templat ini belum ditinjau advokat. Untuk nilai besar atau keadaan khusus, minta advokat atau notaris membacanya dulu.</p>
           </div>
         </div>

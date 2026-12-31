@@ -17,7 +17,13 @@ const files = [
 
 /** @type {{ routes: Record<string, unknown> }} */
 const { routes } = JSON.parse(readFileSync(new URL(".next/prerender-manifest.json", root), "utf8"));
-const pages = Object.keys(routes).filter((path) => !path.startsWith("/_") && !path.startsWith("/auth/") && !path.includes(".")).sort();
+/** The archive answers 404 on sites without a database. One such page in the list would stop the whole worker from being installed. @param {string} path */
+const exists = (path) => {
+  /** @type {{ status?: number }} */
+  const { status = 200 } = JSON.parse(readFileSync(new URL(`.next/server/app${path === "/" ? "/index" : path}.meta`, root), "utf8"));
+  return status === 200;
+};
+const pages = Object.keys(routes).filter((path) => !path.startsWith("/_") && !path.startsWith("/auth/") && !path.includes(".") && exists(path)).sort();
 if (!pages.includes("/")) throw new Error("The start page is not in the build, so the app could not open offline.");
 
 const template = readFileSync(new URL("scripts/service-worker.js", root), "utf8");

@@ -2,7 +2,10 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
+import { SaveButton } from "@/components/archive/save-button";
 import { Reader } from "@/components/reader/reader";
+import { saveReport } from "@/lib/cloud/client";
+import { reportOf } from "@/lib/cloud/records";
 import { wordsOf } from "@/lib/contract/segment";
 import { sampleOf } from "@/lib/samples";
 import { SITE } from "@/lib/site";
@@ -15,12 +18,13 @@ const number = new Intl.NumberFormat("id-ID");
 function Own({ own }: { own: OwnDocument }) {
   const router = useRouter();
   const words = wordsOf(own.contract);
+  const audit = own.judged ?? own.rules;
   function correct() {
     useReader.getState().correct();
     router.push("/");
   }
   return (
-    <Reader contract={own.contract} audit={own.judged ?? own.rules} name={own.name} offer={<Assess own={own} />}>
+    <Reader contract={own.contract} audit={audit} name={own.name} offer={<><Assess own={own} /><div className="mt-4 empty:hidden"><SaveButton key={`${audit.source}${own.kind}${own.side}`} what="Yang disimpan hanya skor, catatan, dan kutipan pendek, bukan kontraknya." onSave={(person) => saveReport(reportOf(own.contract, audit, own.kind, own.side), person)} /></div></>}>
       <p>{own.pages ? `${own.name}, ${own.pages} halaman. ` : ""}{number.format(own.contract.clauses.length)} bagian, {number.format(words)} kata, sekitar {number.format(Math.max(1, Math.round(words / 200)))} menit membaca. <button type="button" onClick={correct} className="font-semibold text-ink underline decoration-line-strong underline-offset-4">Perbaiki teksnya</button></p>
       {own.seen ? <p className="mt-2 rounded-2xl border border-line-strong bg-raised px-4 py-3 text-ink">{own.blurred ? "Gambarnya sulit dibaca, jadi banyak huruf mungkin salah. Foto ulang dengan cahaya yang rata, atau perbaiki teksnya." : "Teks ini dibaca dari gambar, jadi bisa ada huruf atau angka yang salah. Cocokkan dengan kertas aslinya."}</p> : null}
     </Reader>

@@ -168,8 +168,29 @@ async function readPictures(files: readonly File[], watch: Watch): Promise<Readi
 }
 
 /** The first bytes say what a file is, whatever its name claims. */
-async function isPdf(file: Blob): Promise<boolean> {
+export async function isPdf(file: Blob): Promise<boolean> {
   return new TextDecoder("latin1").decode(await file.slice(0, 1024).arrayBuffer()).includes("%PDF-");
+}
+
+/** What a PDF says, for the comparison of two versions. Its digest does not need any of this, so trouble is an answer here and not an error. */
+export type Glance = { pages: number | null; /** The text as it was drawn, page after page. */ raw: string; text: string | null; why: "SCAN" | "LOCKED" | "DAMAGED" | "TOO_LONG" | null };
+export async function glance(bytes: ArrayBuffer): Promise<Glance> {
+  if (bytes.byteLength > LARGEST) return { pages: null, raw: "", text: null, why: "TOO_LONG" };
+  const { getDocument, version } = await pdfjs();
+  // pdf.js takes the bytes away from whoever hands them over, so it gets a copy.
+  const task = getDocument({ data: new Uint8Array(bytes.slice(0)), cMapUrl: `/pdfjs/${version}/cmaps/`, wasmUrl: `/pdfjs/${version}/wasm/` });
+  try {
+    const pdf = await task.promise;
+    if (pdf.numPages > MOST_PAGES) return { pages: pdf.numPages, raw: "", text: null, why: "TOO_LONG" };
+    const pages = await pagesOf(pdf, () => undefined);
+    const raw = pages.map((page) => page.pieces.map((piece) => piece.text).join("\n")).join("\n");
+    const bare = pages.reduce((sum, page) => sum + lettersOf(page), 0) < FEW;
+    return bare ? { pages: pages.length, raw, text: null, why: "SCAN" } : { pages: pages.length, raw, text: textOf(pages), why: null };
+  } catch (problem) {
+    return { pages: null, raw: "", text: null, why: problem instanceof Error && problem.name === "PasswordException" ? "LOCKED" : "DAMAGED" };
+  } finally {
+    void task.destroy();
+  }
 }
 
 /** Reads one PDF, or one or more photos, in the memory of this tab. Nothing is sent anywhere and nothing is stored. */

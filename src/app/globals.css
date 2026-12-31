@@ -104,6 +104,13 @@
   --animate-dim-in: dim-in 200ms ease-out;
   --animate-dim-out: dim-out 200ms ease-in forwards;
   --animate-ink: ink 520ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-engrave: engrave 1100ms cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  /* The lines of a seal are drawn once, when its file has been read. */
+  @keyframes engrave {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
   @keyframes slide-in {
     from {
       transform: var(--away);

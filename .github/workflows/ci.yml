@@ -29,9 +29,12 @@ jobs:
         run: npm run lint
       - name: Types
         run: npm run typecheck
-      # Includes PDFs that are made and read back during the test.
+      # Includes PDFs that are made and read back, and the database rules in PGlite.
       - name: Tests
         run: npm test
       # Needs no environment variables.
       - name: Production build
         run: npm run build
+      # One address that does not answer would keep the app from working offline.
+      - name: Every offline file answers
+        run: node scripts/check-offline.mjs

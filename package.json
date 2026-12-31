@@ -1,8 +1,8 @@
 {
   "name": "deceng-pasal",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Reads Indonesian contracts clause by clause, writes balanced agreements, and works out what is due when employment ends",
+  "description": "Reads Indonesian contracts clause by clause, writes balanced agreements, works out what is due when employment ends, and verifies signed PDFs",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.150",
+    "@supabase/supabase-js": "^2.121.0",
     "ai": "^7.1.23",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -36,6 +37,7 @@
     "zustand": "^5.1.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@eslint/eslintrc": "^3.3.7",
     "@tailwindcss/postcss": "^4.3.5",
     "@tesseract.js-data/ind": "^1.0.0",
