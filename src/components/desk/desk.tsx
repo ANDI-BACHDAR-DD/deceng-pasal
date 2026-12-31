@@ -19,7 +19,15 @@ export function Desk() {
   const mine = search.has("dokumen");
   const title = sample?.name ?? (mine && own ? own.name : null);
   useEffect(() => {
-    document.title = title ? `${title} | ${SITE.name}` : `${SITE.name}: ${SITE.tagline.toLowerCase()}`;
+    const wanted = title ? `${title} | ${SITE.name}` : `${SITE.name}: ${SITE.tagline.toLowerCase()}`;
+    const apply = () => {
+      if (document.title !== wanted) document.title = wanted;
+    };
+    apply();
+    // Next.js puts the title of the page into the head once more after it has started, which would undo this one.
+    const watcher = new MutationObserver(apply);
+    watcher.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => watcher.disconnect();
   }, [title]);
 
   if (sample) {
