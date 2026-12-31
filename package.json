@@ -2,7 +2,7 @@
   "name": "deceng-pasal",
   "version": "0.1.0",
   "private": true,
-  "description": "Reads Indonesian contracts clause by clause, shows which ones are lopsided and why, and keeps the document on the device",
+  "description": "Reads Indonesian contracts clause by clause, writes balanced agreements, and works out what is due when employment ends",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -23,6 +23,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "framer-motion": "^15.0.4",
+    "jspdf": "^4.2.1",
     "lucide-react": "^1.97.0",
     "next": "^15.5.31",
     "pdfjs-dist": "^6.5.438",
@@ -43,7 +44,6 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^15.5.31",
-    "jspdf": "^4.2.1",
     "postcss": "^8.5.10",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",

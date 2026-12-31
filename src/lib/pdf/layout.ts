@@ -54,6 +54,9 @@ const say = (row: Row) => row.parts.map((part) => part.text).join(" ").replace(/
 const sign = (row: Row) => say(row).replace(/\d+/g, "#").toLowerCase();
 const PAGE_NUMBER = /^(?:-\s*)?(?:hal(?:aman)?\.?|page|hlm\.?)?\s*\d{1,3}(?:\s*(?:dari|of|\/)\s*\d{1,3})?(?:\s*-)?$/i;
 
+/** "Halaman 2 dari 5", also when initials or a title stand beside it. */
+const FOOT = /(?:^|\s)(?:halaman|hal\.?|page)\s*\d{1,3}\s*(?:dari|of|\/)\s*\d{1,3}(?:\s|$)|^paraf\b/i;
+
 /** The text of all pages in the order in which a person reads it, with an empty line where the page has a gap. */
 export function textOf(pages: readonly Page[]): string {
   const all = pages.map(rowsOf);
@@ -63,7 +66,7 @@ export function textOf(pages: readonly Page[]): string {
   all.forEach((rows, index) => {
     const keep = rows.filter((row, at) => {
       const edge = at < 2 || at >= rows.length - 2;
-      return !(edge && (repeated.has(sign(row)) || ((at === 0 || at === rows.length - 1) && PAGE_NUMBER.test(say(row)))));
+      return !(edge && (repeated.has(sign(row)) || ((at === 0 || at === rows.length - 1) && (PAGE_NUMBER.test(say(row)) || FOOT.test(say(row))))));
     });
     const middle = gutter(keep, pages[index]!.width);
     const steps = keep.slice(1).map((row, at) => keep[at]!.y - row.y).filter((step) => step > 0).sort((a, b) => a - b);

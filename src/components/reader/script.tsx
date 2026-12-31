@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Finding } from "@/lib/contract/types";
 import { cn } from "@/lib/utils";
 import { LOOKS } from "./risk";
@@ -20,16 +21,19 @@ function Marked({ text, findings }: { text: string; findings: readonly Finding[]
   return <>{parts}{text.slice(done)}</>;
 }
 
-/** The words of the contract, set like a book. Numbered paragraphs hang on their number. */
-export function Script({ paragraphs, findings = [], className }: { paragraphs: readonly string[]; findings?: readonly Finding[]; className?: string }) {
+/** The words of the contract, set like a book. Numbered paragraphs hang on their number. `render` replaces the underlining, for text with gaps in it. */
+export function Script({ paragraphs, findings = [], render, className }: { paragraphs: readonly string[]; findings?: readonly Finding[]; render?: (text: string) => ReactNode; className?: string }) {
+  const show = (text: string) => (render ? render(text) : <Marked text={text} findings={findings} />);
+  // Letters under numbered paragraphs belong to the number above them.
+  const nested = paragraphs.some((paragraph) => /^\(?\d/.test(MARKER.exec(paragraph)?.[1] ?? ""));
   return (
     <div className={cn("space-y-3 font-serif text-[1.125rem] leading-[1.62] text-script", className)}>
       {paragraphs.map((paragraph, index) => {
         const match = MARKER.exec(paragraph);
         return match ? (
-          <p key={index} className="grid grid-cols-[2.1rem_minmax(0,1fr)]"><span className="tabular-nums">{match[1]}</span><span><Marked text={match[2]!} findings={findings} /></span></p>
+          <p key={index} className={cn("grid grid-cols-[2.1rem_minmax(0,1fr)]", nested && /^\(?[a-z]/.test(match[1]!) && "ml-[2.1rem]")}><span className="tabular-nums">{match[1]}</span><span>{show(match[2]!)}</span></p>
         ) : (
-          <p key={index}><Marked text={paragraph} findings={findings} /></p>
+          <p key={index}>{show(paragraph)}</p>
         );
       })}
     </div>
