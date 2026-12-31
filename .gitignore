@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.DS_Store
+# Written by the build
+public/sw.js
+
+# Copied from pdfjs-dist by the build
+public/pdfjs
