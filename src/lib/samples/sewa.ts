@@ -74,6 +74,7 @@ Penyewa: Laras Kinanti
 `;
 
 export const sewaAudit: Audit = {
+  source: "SAMPLE",
   summary: "Anda membayar lunas setahun di muka, tetapi Pemilik boleh menaikkan harga di tengah jalan, masuk kapan saja, dan mengakhiri sewa dalam 3 hari tanpa mengembalikan uang. Tiga hal itu perlu diubah sebelum uang berpindah tangan.",
   findings: [
     { clause: "c1", risk: "FAIR", excerpt: "satu unit ruko dua lantai di Jalan Contoh Nomor 12, Yogyakarta", headline: "Objek dan kegunaannya jelas", plain: "Alamat dan pemakaian tiap lantai disebut. Lampirkan foto kondisi bangunan saat serah terima agar tidak ada perdebatan di akhir.", basis: [{ law: "BW", article: "Pasal 1548", says: "Sewa-menyewa memberikan kenikmatan suatu barang selama waktu tertentu dengan pembayaran harga." }] },

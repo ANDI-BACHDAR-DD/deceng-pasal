@@ -10,5 +10,6 @@ next-env.d.ts
 # Written by the build
 public/sw.js
 
-# Copied from pdfjs-dist by the build
+# Copied from packages by the build
 public/pdfjs
+public/ocr

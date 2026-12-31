@@ -1,6 +1,6 @@
 # Legal basis
 
-The notes in the sample contracts, and later the automatic audit, rest on the rules below. Each one was looked up on 31 December 2026. **No lawyer has reviewed the notes.** They explain the rules in plain words and do not quote them.
+The notes in the sample contracts, and later the automatic audit, rest on the rules below. Each one was looked up on 31 December 2026 or 1 January 2027. The complete list that the app may cite is in `src/lib/law/articles.ts`. **No lawyer has reviewed the notes.** They explain the rules in plain words and do not quote them.
 
 ## Employment: Law 27 of 2026 replaced the older rules
 
@@ -15,14 +15,20 @@ The notes in the sample contracts, and later the automatic audit, rest on the ru
 | Compensation at the end | 88 | Mandatory. PP 35/2021, article 16: months worked / 12 × one month's wage |
 | Ending a fixed-term contract early | 90 | The party that ends it pays the other the wages up to the end date. **This applies to employees too**, so a payment on resignation is not unlawful as such |
 | Overtime | 116 | Needs consent, at most 4 hours a day and 18 a week, must be paid |
+| Working hours | 115 | 40 hours a week: 7 a day for 6 days or 8 a day for 5 days. Some sectors are exempt |
 | Annual leave | 118 | At least 12 working days after 12 months |
+| Maternity leave | 121 | At least 3 months |
+| Wages | 135 | To be paid as agreed. Agreements below the legal level are void, late payment is fined |
+| Social security | 155 (2) | The employer has to enrol every employee |
+| Dismissal | 228, 230, 231 | Must be negotiated first, only for the reasons in the law, never for marriage, pregnancy or religion |
+| Severance | 232 | Mandatory on dismissal |
 | Basic wage | 150 | At least 75% of basic wage plus fixed allowances |
 
 The per-article links lead to an unofficial transcript, because the official source is a single PDF.
 
 ## Civil Code (KUHPerdata), book three
 
-[Text on Wikisource](https://id.wikisource.org/wiki/Kitab_Undang-Undang_Hukum_Perdata/Buku_Ketiga). Used: 1247 and 1248 (extent of damages), 1256 (conditions that depend only on the will of the bound party), 1266, 1307 and 1309 (penalties, which a judge may change after partial performance), 1320, 1338 (agreements bind, cannot be withdrawn by one side, good faith), 1548, 1550 and 1551 (duties of a lessor), 1570, 1576 (a sale does not end a lease unless agreed), 1601x (non-compete), 1611 (a client who cancels pays costs and lost profit).
+[Text on Wikisource](https://id.wikisource.org/wiki/Kitab_Undang-Undang_Hukum_Perdata/Buku_Ketiga). Used: 1154 in [book two](https://id.wikisource.org/wiki/Kitab_Undang-Undang_Hukum_Perdata/Buku_Kedua) (a pledge may not simply become the property of the lender), 1247 and 1248 (extent of damages), 1256 (conditions that depend only on the will of the bound party), 1266, 1307 and 1309 (penalties, which a judge may change after partial performance), 1320, 1338 (agreements bind, cannot be withdrawn by one side, good faith), 1548, 1550 and 1551 (duties of a lessor), 1570, 1576 (a sale does not end a lease unless agreed), 1601x (non-compete), 1611 (a client who cancels pays costs and lost profit).
 
 Much of this book is default law: parties may agree otherwise. That is why repairs passed on to the tenant or a lease that ends on sale are marked as worth a question and not as unlawful.
 

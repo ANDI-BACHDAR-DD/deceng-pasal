@@ -29,7 +29,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="mx-auto grid max-w-[80rem] gap-x-14 gap-y-7 px-4 py-9 text-note text-muted sm:px-6 md:grid-cols-[1.6fr_1fr] lg:px-10">
             <div className="max-w-[66ch] space-y-3">
               <p className="font-serif text-lg leading-snug text-ink">{SITE.disclaimer}.</p>
-              <p>Berkas yang Anda buka dibaca di memori tab ini. Tidak ada yang diunggah atau disimpan, dan isinya hilang saat tab ditutup atau dimuat ulang.</p>
+              <p>Berkas dan foto dibaca di memori tab ini, tidak diunggah, dan hilang saat tab ditutup atau dimuat ulang. Hanya kalau Anda menekan “Nilai dengan AI”, isi pasalnya dikirim ke Google Gemini lewat server situs ini, yang tidak menyimpannya.</p>
             </div>
             <div className="space-y-2.5 md:text-right">
               <p>Dirancang dan dibuat oleh<br /><a className={link} href={SITE.author.url} target="_blank" rel="noreferrer">{SITE.author.name}</a></p>

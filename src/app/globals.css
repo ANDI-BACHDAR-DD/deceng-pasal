@@ -23,6 +23,7 @@
   --caution-ink: #fbbf4a;
   --fair-ink: #4bdba6;
   --gold-ink: #f3cf58;
+  --indigo-ink: #b3b5ff;
   --high-wash: rgb(244 63 94 / 0.17);
   --caution-wash: rgb(245 158 11 / 0.16);
   --fair-wash: rgb(16 185 129 / 0.13);
@@ -54,6 +55,7 @@
   --caution-ink: #834604;
   --fair-ink: #055f45;
   --gold-ink: #6f4d00;
+  --indigo-ink: #3d40bf;
   --high-wash: rgb(244 63 94 / 0.15);
   --caution-wash: rgb(245 158 11 / 0.2);
   --fair-wash: rgb(16 185 129 / 0.15);
@@ -86,6 +88,10 @@
   --color-fair-wash: var(--fair-wash);
   --color-gold: #eab308;
   --color-gold-ink: var(--gold-ink);
+  --color-indigo: #6366f1;
+  /* Indigo that white text can be read on. */
+  --color-indigo-deep: #4f52e0;
+  --color-indigo-ink: var(--indigo-ink);
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;

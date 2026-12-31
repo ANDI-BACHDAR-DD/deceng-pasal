@@ -7,8 +7,8 @@ const root = new URL("..", import.meta.url);
 const walk = (folder) =>
   readdirSync(new URL(folder, root), { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? walk(`${folder}${entry.name}/`) : [`${folder}${entry.name}`]));
 
-/** Character tables for East Asian PDFs, 169 small files. They are stored when a PDF first needs them. */
-const ON_DEMAND = /\/pdfjs\/.*(\/cmaps\/|LICENSE)/;
+/** Character tables, decoders and the 16 MB of the text recognition. They are stored when a document first needs them. */
+const ON_DEMAND = /^public\/ocr\/|^public\/pdfjs\/.*(\/cmaps\/|\/wasm\/|LICENSE)/;
 
 const files = [
   ...walk(".next/static/").filter((file) => !file.endsWith(".map")).map((file) => `/_next/${file.slice(".next/".length)}`),

@@ -86,6 +86,7 @@ Karyawan: Dimas Aryaputra
 `;
 
 export const pkwtAudit: Audit = {
+  source: "SAMPLE",
   summary: "Upah, cuti, dan jaminan sosialnya wajar. Masalahnya ada pada cara kontrak ini mengikat Anda: ijazah ditahan dan keluar lebih awal didenda Rp25 juta, sementara Perusahaan boleh berhenti kapan saja tanpa ganti rugi.",
   findings: [
     {

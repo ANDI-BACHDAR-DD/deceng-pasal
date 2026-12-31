@@ -76,6 +76,7 @@ Pengembang: Bagas Nugroho
 `;
 
 export const freelanceAudit: Audit = {
+  source: "SAMPLE",
   summary: "Anda baru dibayar kalau Klien “merasa puas”, padahal revisinya tanpa batas, hak cipta sudah berpindah sejak hari pertama, dan pembatalan tidak dibayar. Hampir semua risikonya ada di pihak Anda.",
   findings: [
     { clause: "c1", risk: "FAIR", excerpt: "sesuai daftar fitur pada Lampiran 1", headline: "Lingkup kerjanya tertulis", plain: "Pastikan Lampiran 1 benar-benar ada dan rinci. Itulah pegangan Anda saat membedakan revisi dan fitur baru.", basis: [{ law: "BW", article: "Pasal 1320", says: "Sahnya persetujuan memerlukan, antara lain, suatu hal tertentu." }] },

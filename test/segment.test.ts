@@ -42,6 +42,9 @@ describe("paragraphs", () => {
   it("joins lines and starts anew at markers", () => {
     expect(paragraphs(["Upah dibayar setiap", "bulan.", "(1) Pertama", "lanjutan.", "a. huruf", "", "Baru."])).toEqual(["Upah dibayar setiap bulan.", "(1) Pertama lanjutan.", "a. huruf", "Baru."]);
   });
+  it("keeps the lines of a form apart", () => {
+    expect(paragraphs(["Nama : Siti Rahmawati", "NIK : 34", "Alamat: Jalan Melati nomor", "dua belas"])).toEqual(["Nama : Siti Rahmawati", "NIK : 34", "Alamat: Jalan Melati nomor dua belas"]);
+  });
   it("keeps the hyphen of a repeated word", () => {
     expect(paragraphs(["sewa-", "menyewa"])).toEqual(["sewa-menyewa"]);
   });

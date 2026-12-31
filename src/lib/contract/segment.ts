@@ -12,6 +12,8 @@ const WORDED = /^(pasal|article|klausul|clause|section)\s+(\d{1,3}|[ivxlc]{1,7})
 const NUMBERED = /^(\d{1,2}|[IVX]{1,5})[.)]\s+(\p{L}.{1,80})$/u;
 /** A new paragraph starts here even without an empty line: "(1)", "1.", "a.", "•". */
 const MARKER = /^(?:\(\d{1,2}\)|\(?[a-z]\)|\d{1,2}(?:\.\d{1,2})*[.)]|[a-z][.)]|[ivx]{1,4}[.)]|[•●▪–—-])\s+/i;
+/** "Nama : Siti" and "Alamat : Jalan Melati" are lines of a form and not one sentence. */
+const FIELD = /^\p{Lu}[\p{L}/.-]*(?:\s[\p{L}/.-]+){0,3}\s*:\s*\S/u;
 const CLOSING = /^(?:demikian(?:lah)?\b|perjanjian ini dibuat dan ditandatangani|in witness whereof)/i;
 
 const shouts = (text: string) => /\p{L}/u.test(text) && text === text.toUpperCase();
@@ -30,7 +32,7 @@ export function paragraphs(lines: readonly string[]): string[] {
       continue;
     }
     const last = out.at(-1);
-    if (!open || last === undefined || MARKER.test(line) || (shouts(before) && !shouts(line))) out.push(line);
+    if (!open || last === undefined || MARKER.test(line) || FIELD.test(line) || (shouts(before) && !shouts(line))) out.push(line);
     // "per-" at the end of a line is a word cut in two, but "sewa-" before "menyewa" keeps its hyphen.
     else if (/\p{Ll}-$/u.test(last) && /^\p{Ll}/u.test(line)) out[out.length - 1] = last + line;
     else out[out.length - 1] = `${last} ${line}`;

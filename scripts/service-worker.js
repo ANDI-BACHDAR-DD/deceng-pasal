@@ -57,7 +57,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   // Only reads from this site. Anything else, account requests included, goes past the cache.
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
-  if (url.pathname === "/sw.js" || url.pathname.startsWith("/auth/")) return;
+  if (url.pathname === "/sw.js" || url.pathname.startsWith("/api/")) return;
 
   if (request.mode === "navigate") {
     if (PAGES.includes(url.pathname)) event.respondWith(fromNetworkFirst(request, url.pathname));
@@ -77,7 +77,7 @@ self.addEventListener("fetch", (event) => {
       const stored = await caches.match(request, { ignoreVary: true });
       if (stored) return stored;
       const response = await fetch(request);
-      if (response.ok && url.pathname.startsWith("/pdfjs/")) await (await caches.open(CACHE)).put(request, response.clone());
+      if (response.ok && (url.pathname.startsWith("/pdfjs/") || url.pathname.startsWith("/ocr/"))) await (await caches.open(CACHE)).put(request, response.clone());
       return response;
     })(),
   );

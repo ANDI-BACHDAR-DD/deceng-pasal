@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Deceng Pasal",
   "short_name": "Deceng Pasal",
-  "description": "Baca kontrak pasal demi pasal sebelum tanda tangan. Berkas dibaca di perangkat Anda dan tidak diunggah.",
+  "description": "Baca kontrak pasal demi pasal sebelum tanda tangan. Berkas dan foto dibaca di perangkat Anda.",
   "lang": "id",
   "start_url": "/",
   "scope": "/",

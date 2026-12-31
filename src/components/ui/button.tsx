@@ -10,6 +10,7 @@ const buttonVariants = cva(
       variant: {
         primary: "bg-gold text-[#211700] shadow-[inset_0_1px_0_rgb(255_255_255/0.45),0_0.75rem_1.75rem_-0.875rem_rgb(234_179_8/0.8)] hover:bg-[#f5c220]",
         secondary: "border border-line-strong bg-raised text-ink hover:bg-raised-2",
+        indigo: "bg-indigo-deep text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25)] hover:bg-[#5d60ec]",
         ghost: "text-muted hover:bg-raised-2 hover:text-ink",
       },
       size: {

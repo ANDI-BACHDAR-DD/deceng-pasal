@@ -1,11 +1,12 @@
+import { readFileSync } from "node:fs";
 import type { NextConfig } from "next";
 
 const dev = process.env.NODE_ENV === "development";
 
-/** connect-src is the privacy promise in a form that the browser enforces: the page can talk to this site and to nobody else. */
+/** connect-src is the privacy promise in a form that the browser enforces: the page can talk to this site and to nobody else. "wasm-unsafe-eval" lets the text recognition run, which is WebAssembly. */
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data:",
   "font-src 'self' data:",
@@ -17,7 +18,11 @@ const csp = [
   "frame-ancestors 'none'",
 ].join("; ");
 
+/** The folder of the text recognition, see scripts/copy-assets.mjs. */
+const { version: ocr } = JSON.parse(readFileSync("node_modules/tesseract.js/package.json", "utf8")) as { version: string };
+
 const config: NextConfig = {
+  env: { OCR_VERSION: ocr },
   reactStrictMode: true,
   poweredByHeader: false,
   outputFileTracingRoot: import.meta.dirname,

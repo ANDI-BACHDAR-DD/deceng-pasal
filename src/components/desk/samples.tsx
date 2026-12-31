@@ -13,7 +13,7 @@ export function Samples() {
       <ul className="mt-7 grid gap-5 md:grid-cols-3">
         {SAMPLES.map(({ slug, name, hook, contract, audit }) => {
           const points = score(audit.findings);
-          const counts = tally(audit.findings);
+          const counts = tally(contract.clauses, audit.findings);
           return (
             <li key={slug}>
               <Link href={`/?contoh=${slug}`} data-theme="light" className="group flex h-full flex-col rounded-md bg-paper p-6 text-ink shadow-sheet transition-transform duration-300 ease-out hover:-translate-y-1.5 focus-visible:-translate-y-1.5">
